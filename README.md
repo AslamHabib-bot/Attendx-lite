@@ -7,11 +7,11 @@ Built for the Homingo Hack Days (LLM apps track, bring-your-own-idea).
 ## Demo
 ### Initial Interface
 
-![AttendX Lite Interface](screenshot.jpg)
+![AttendX Lite Interface](screenshot.jpeg)
 
 ### After Asking a Question
 
-![AttendX Lite Response](screenshot-after-asking.jpg)
+![AttendX Lite Response](screenshot-after-asking.jpeg)
 
 Live app: (https://attendx-lite.streamlit.app/)
 
