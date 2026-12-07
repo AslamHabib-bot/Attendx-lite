@@ -4,6 +4,19 @@ A Hinglish attendance advisor for college students. Ask "kal OS ki class skip ka
 
 Built for the Homingo Hack Days (LLM apps track, bring-your-own-idea).
 
+## Demo
+### Initial Interface
+
+![AttendX Lite Interface](screenshot.jpg)
+
+### After Asking a Question
+
+![AttendX Lite Response](screenshot-after-asking.jpg)
+
+Live app: (https://attendx-lite.streamlit.app/)
+
+Example: asking "kal OS ki class skip kar sakta hu kya?" with OS at 12/20 returns a Hinglish answer saying the student is at 60%, below the 75% minimum, and cannot skip.
+
 ## The problem
 - **What has changed:** many Indian colleges enforce a minimum attendance (often 75%) before students can sit exams, and students mostly track it in their heads.
 - **What is broken because of it:** students find out they are short too late, and cannot easily work out how many classes they can still miss.
@@ -16,7 +29,7 @@ Built for the Homingo Hack Days (LLM apps track, bring-your-own-idea).
 
 **Why the maths is not done by the AI:** LLMs get arithmetic wrong. Keeping the calculation in code makes the answers reliable and checkable.
 
-**Graceful failure:** the API sometimes returns 503 (overloaded). `advisor.py` retries with increasing waits, then falls back to a second model, then shows a friendly message instead of crashing.
+**Graceful failure:** the API sometimes returns 503 (overloaded) or a quota error. `advisor.py` retries with increasing waits, then falls through a chain of fallback models (`gemini-3.8-flash` -> `gemini-3.5-flash-lite` -> `gemini-3.5-flash` -> `gemini-2.5-flash`). Permanent errors (wrong model name, bad API key) skip retries and give a clear message. Every failure is logged to the terminal, and the user sees a friendly message instead of a crash.
 
 ## Setup
 ```bash
